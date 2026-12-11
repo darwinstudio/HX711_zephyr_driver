@@ -2,10 +2,15 @@
 
 #include "median.h"
 
-// Comparison function for qsort
-int compare(const void *a, const void *b)
+/* Comparison function for qsort. Written with explicit comparisons to avoid
+ * signed overflow when the window spans large raw values.
+ */
+static int compare(const void *a, const void *b)
 {
-    return (*(int32_t *)a - *(int32_t *)b);
+	int32_t lhs = *(const int32_t *)a;
+	int32_t rhs = *(const int32_t *)b;
+
+	return (lhs > rhs) - (lhs < rhs);
 }
 
 // Initialize the median filter
